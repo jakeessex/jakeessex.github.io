@@ -1,0 +1,56 @@
+/* Stage-light glow: homepage background override. Colours, text and buttons unchanged. */
+main, footer { overflow-x: clip; } /* keeps the heading hazes from widening the page on small phones */
+.release-lead,
+.home-about { position: relative; isolation: isolate; }
+.release-lead::before,
+.home-about::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+}
+
+/* 1. Spotlight falling from the top centre: warm core, then a soft beam that spreads and fades */
+.release-lead::before {
+  background:
+    radial-gradient(ellipse 26% 34% at 50% -2%,
+      rgba(232, 176, 92, 0.34) 0%,
+      rgba(214, 152, 70, 0.16) 45%,
+      transparent 100%),
+    radial-gradient(ellipse 62% 66% at 50% -4%,
+      rgba(197, 140, 60, 0.20) 0%,
+      rgba(197, 140, 60, 0.09) 45%,
+      rgba(197, 140, 60, 0.02) 75%,
+      transparent 100%);
+}
+
+/* 2. Gentle second spotlight lower down, so the long About/Photos stretch isn't flat */
+.home-about::before {
+  background: radial-gradient(ellipse 60% 30% at 50% 0%,
+    rgba(197, 150, 70, 0.12) 0%,
+    rgba(197, 150, 70, 0.04) 55%,
+    transparent 100%);
+}
+
+/* 3. Faint gold haze behind each main section heading */
+main h2 { position: relative; isolation: isolate; }
+main h2::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: -4rem; top: 50%; width: 28rem; height: 12rem;
+  transform: translateY(-50%);
+  background: radial-gradient(closest-side, rgba(197, 161, 90, 0.12), rgba(197, 161, 90, 0.04) 55%, transparent 100%);
+}
+.release-lead h2::before { left: 50%; transform: translate(-50%, -50%); width: 36rem; }
+
+@media (max-width: 640px) {
+  .release-lead::before {
+    background:
+      radial-gradient(ellipse 55% 28% at 50% -2%,
+        rgba(232, 176, 92, 0.30) 0%,
+        rgba(214, 152, 70, 0.13) 45%,
+        transparent 100%),
+      radial-gradient(ellipse 110% 58% at 50% -4%,
+        rgba(197, 140, 60, 0.16) 0%,
+        rgba(197, 140, 60, 0.06) 50%,
+        transparent 100%);
+  }
+  main h2::before { left: -2rem; width: 19rem; height: 8rem; }
+  .release-lead h2::before { left: 50%; width: 22rem; }
+}
